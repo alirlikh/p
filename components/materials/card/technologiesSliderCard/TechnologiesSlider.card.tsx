@@ -8,10 +8,7 @@ export interface TechnologiesSliderCardProps {
 
 const TechnologiesSliderCard: FC<TechnologiesSliderCardProps> = ({ slide }) => {
   return (
-    <li
-      className="flex flex-col items-start border-2 border-gray-700 rounded-xl px-7 pb-9 pt-6"
-      key={slide.id}
-    >
+    <div className="flex flex-col items-start border-2 border-gray-700 rounded-xl px-7 pb-9 pt-6">
       <h3 className="p-3 mx-3 text-nowrap">{slide.name}</h3>
       <ul className="flex flex-col p-0 ml-3 *:my-1 *:p-1">
         {slide.items?.map((item, index: number) => (
@@ -29,7 +26,7 @@ const TechnologiesSliderCard: FC<TechnologiesSliderCardProps> = ({ slide }) => {
           </li>
         ))}
       </ul>
-    </li>
+    </div>
   );
 };
 export default TechnologiesSliderCard;

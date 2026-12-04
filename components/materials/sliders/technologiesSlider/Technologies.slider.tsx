@@ -13,6 +13,8 @@ export interface TechnologiesSliderProps {
 }
 
 const TechnologiesSlider: FC<TechnologiesSliderProps> = ({ technologies }) => {
+  const slides = [...technologies, ...technologies];
+
   return (
     <Swiper
       modules={[Autoplay]}
@@ -20,8 +22,15 @@ const TechnologiesSlider: FC<TechnologiesSliderProps> = ({ technologies }) => {
         delay: 2500,
         disableOnInteraction: false,
       }}
-      slidesPerView="auto"
-      spaceBetween={16}
+      slidesPerView={1.15}
+      breakpoints={{
+        640: {
+          slidesPerView: 2,
+        },
+        1024: {
+          slidesPerView: 4,
+        },
+      }}
       freeMode={true}
       loop={true}
       speed={1200}
@@ -34,20 +43,18 @@ const TechnologiesSlider: FC<TechnologiesSliderProps> = ({ technologies }) => {
         [&_.swiper-slide-active]:opacity-100
         [&_.swiper-slide-active]:scale-100"
     >
-      <ul>
-        {technologies?.map((slide: ITechnology) => (
-          <SwiperSlide
-            key={slide.id}
-            className="w-full! md:w-auto! px-5! shadow-sm
-              transition-all!
-              duration-200!
-              hover:-translate-y-2
-              hover:shadow-xl"
-          >
-            <TechnologiesSliderCard slide={slide} />
-          </SwiperSlide>
-        ))}
-      </ul>
+      {slides.map((slide: ITechnology, index: number) => (
+        <SwiperSlide
+          key={`${slide.id}-${index}`}
+          className="px-5! shadow-sm
+            transition-all!
+            duration-200!
+            hover:-translate-y-2
+            hover:shadow-xl"
+        >
+          <TechnologiesSliderCard slide={slide} />
+        </SwiperSlide>
+      ))}
     </Swiper>
   );
 };
