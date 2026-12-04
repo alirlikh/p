@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
 
     other: {
-      'app-version': 'v1.0.0',
+      'app-version': 'v1.1.0',
     },
   };
 
