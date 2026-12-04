@@ -2,7 +2,7 @@ import { JSX } from 'react';
 import { GithubIcon } from '../icons/Github.icon';
 import { LinkdinIcon } from '../icons/Linkdin.icon';
 import { MailIcon } from '../icons/Mail.icon';
-import NavLink from '../Link/navLink/Nav.link';
+import NavLink from '../link/navLink/Nav.link';
 
 export interface IIcon {
   id: number;
