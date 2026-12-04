@@ -2,6 +2,60 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.2.0](https://github.com/alirlikh/p/compare/v0.1.2...v1.2.0) (2026-12-04)
+
+
+### Features
+
+* add deployment summary file ([cd056cb](https://github.com/alirlikh/p/commit/cd056cb8909f8d4ac2d19311342200c3eee07668))
+* add file uploader for form ([d0a39f4](https://github.com/alirlikh/p/commit/d0a39f4ccad4db7d3222fc22f7b0a116cd0b7acc))
+* add husky to pre-commit ([68a754f](https://github.com/alirlikh/p/commit/68a754ff351a27973179e2e4723cad17bacf579a))
+* add skeleteon ([4230085](https://github.com/alirlikh/p/commit/4230085a35d7373e4d1132dfecc0c1f641958f1d))
+* add test component ([722d2fd](https://github.com/alirlikh/p/commit/722d2fd5a4b79f8aeb0c877eebf262191e02dc8c))
+* add the analyze script for turbopack ([5b327a6](https://github.com/alirlikh/p/commit/5b327a6dd62488effe018572f7d11ac8b6f216e1))
+* add toaster component ([8c3effd](https://github.com/alirlikh/p/commit/8c3effdc2b2238963de6ed0d947257b04f1a6f10))
+* download url for specific countray ([a4a1d0c](https://github.com/alirlikh/p/commit/a4a1d0c1573c6e92e415d2f21a0ad2ae3d2a070f))
+* handle cv url on worker ([7cc3369](https://github.com/alirlikh/p/commit/7cc336916c7939d7d33866c4bb336a26ece24977))
+* implement route folder ([b7c8778](https://github.com/alirlikh/p/commit/b7c8778c90e2eedf85611c82995dfbd312bc1bc0))
+* optimaze seo performance ([f3e98e4](https://github.com/alirlikh/p/commit/f3e98e4e688d9a015ff925cf46ee6b6abf6813a4))
+* optimaze seo performance ([ecea81d](https://github.com/alirlikh/p/commit/ecea81d19c673a4d219303405bf3f016291554f3))
+* set backup to download url ([8002087](https://github.com/alirlikh/p/commit/800208784f823c9b68f2e9422554c9fc239a8949))
+* typecheck commant to use for pre-commit ([0acddb5](https://github.com/alirlikh/p/commit/0acddb50901cf955a7e424f556b292248d411151))
+* update app version ([288dfd9](https://github.com/alirlikh/p/commit/288dfd97788e880ed7ef2573c4240ec15fbfa829))
+* upgate gitignore file ([4a3611c](https://github.com/alirlikh/p/commit/4a3611c6cafa1b4fe0ed39020841094101fe815d))
+* upgrade next version ([7f21710](https://github.com/alirlikh/p/commit/7f21710c12bf33f02b7486aca46da73a066b69b0))
+* use agent for codding ([6f4b258](https://github.com/alirlikh/p/commit/6f4b258a87a91e120f8f67ef64546c1d5f5d6329))
+
+
+### Bug Fixes
+
+* correct TOML syntax in netlify.toml ([55f00bf](https://github.com/alirlikh/p/commit/55f00bfed50bac40f79c4ccf1589f34c77f4f74f))
+* csp error ([6b0af97](https://github.com/alirlikh/p/commit/6b0af97473f41941b61fac1f9f44fa38662ab9be))
+* csp eval for production mode ([dbaabb6](https://github.com/alirlikh/p/commit/dbaabb656076f2924cf8885f199a66cd5c18da0d))
+* db migartion error on build ([daaada8](https://github.com/alirlikh/p/commit/daaada8ee77008f33d8be36528d937b7fe337af9))
+* download route test file ([087c659](https://github.com/alirlikh/p/commit/087c659437b1301819454eb7a4554ad89544008d))
+* layout style ([f03ab44](https://github.com/alirlikh/p/commit/f03ab44b9b8abc4113df3d4a85d5c9279f4ecacd))
+* link component export name ([6a1a962](https://github.com/alirlikh/p/commit/6a1a962b6e0169d28aba5b3bb59a81bf6d555fa5))
+* metadata text ([83cfe87](https://github.com/alirlikh/p/commit/83cfe87cb8e2ec11b76a5bce9005246615d3696b))
+* netlify db migration error in deploy phase ([ae33d49](https://github.com/alirlikh/p/commit/ae33d498884d835e38371c7d310ee155d6d530bc))
+* optimaze accessbilaty ([fbde37c](https://github.com/alirlikh/p/commit/fbde37c40079dc5b2162c4e63962c437dad3054b))
+* path revalidating ([69e40f5](https://github.com/alirlikh/p/commit/69e40f50f7b4c10e9e90cccd528d942312e8c72f))
+* production phase ([582e08e](https://github.com/alirlikh/p/commit/582e08e86512ffb0bc96a60a8a4c08d3ef97538b))
+* production phase ([34bf699](https://github.com/alirlikh/p/commit/34bf699ce896855d6402c2ac1f8273da1ee37596))
+* project card imagesize warning ([076de5c](https://github.com/alirlikh/p/commit/076de5c5a686cbe46be0ce24b21475fbcbaa2609))
+* project page skeleton ([14f8861](https://github.com/alirlikh/p/commit/14f88616754f0084d4848da36542941f7780d34e))
+* remove the duplicate json.lock file error ([c7dfe75](https://github.com/alirlikh/p/commit/c7dfe75f184b7f66aecffc59145ff5ef4726c7b3))
+* replace logger with console.log and some variable with any type ([9960785](https://github.com/alirlikh/p/commit/996078597323bf5f62115f4d3b1aa489d9d4e6c3))
+* skeleton loading ([930c95f](https://github.com/alirlikh/p/commit/930c95f30893bd3633534fca587d5a1eabf9a422))
+* slider style & animation ([39336fb](https://github.com/alirlikh/p/commit/39336fb2699ad870502de95fcb716ba109babe12))
+* some style issue ([cb4aa03](https://github.com/alirlikh/p/commit/cb4aa03c737b03d0629ca88f1b391575d53f232e))
+* some style issue ([85a7032](https://github.com/alirlikh/p/commit/85a7032d162fd881035c48389814e31865f14139))
+* some ui style ([46bb9d0](https://github.com/alirlikh/p/commit/46bb9d0dba8a289f63f0a9cd450dd876afb7550d))
+* some ui style ([45cd826](https://github.com/alirlikh/p/commit/45cd826967a16a564e9dfe9d4b4b81649428fe83))
+* tech slider auto paly ([86b07e5](https://github.com/alirlikh/p/commit/86b07e54f8fd2851189ef1872a3da0083d91910d))
+* toast ([886aa05](https://github.com/alirlikh/p/commit/886aa05dce8803e3dc9423056220f58c7caa8318))
+* use client error ([59aef7b](https://github.com/alirlikh/p/commit/59aef7bfaf7393dbee0985a466482a076b11872f))
+
 ## [1.1.0](https://github.com/alirlikh/p/compare/v0.1.2...v1.1.0) (2026-12-04)
 
 
