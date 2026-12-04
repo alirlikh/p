@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](https://github.com/alirlikh/p/compare/v1.2.1...v1.3.0) (2026-12-04)
+
+
+### Features
+
+* add manifest file ([b7908a4](https://github.com/alirlikh/p/commit/b7908a41c00843ba91aa274a6d197506e7b244b5))
+
 ### [1.2.1](https://github.com/alirlikh/p/compare/v1.2.0...v1.2.1) (2026-12-04)
 
 
