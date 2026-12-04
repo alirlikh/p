@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.1](https://github.com/alirlikh/p/compare/v1.3.0...v1.3.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* favicon ([dff8365](https://github.com/alirlikh/p/commit/dff836556c479b7f9e1efe07848bd654e9964144))
+
 ## [1.3.0](https://github.com/alirlikh/p/compare/v1.2.1...v1.3.0) (2026-12-04)
 
 
