@@ -5,14 +5,17 @@ import DownloadButton from '@/components/materials/button/downloadButton/Downloa
 import Link from 'next/link';
 import Image from 'next/image';
 import avatar from '../../../public/images/avatar.jpg';
+import { useEntranceReveal } from '@/components/materials/entrance/useEntranceReveal';
 
 const LandingBannerSection = () => {
+  const revealed = useEntranceReveal();
+
   return (
     <section className="container mx-auto py-2 px-6 md:px-28 flex flex-col-reverse items-center lg:flex-row md:justify-between ">
       <motion.div
         className="flex flex-col w-full  md:max-w-4xl items-center lg:items-baseline"
         initial={{ x: -100, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
+        animate={revealed ? { x: 0, opacity: 1 } : undefined}
         transition={{
           delay: 0.2,
           duration: 0.7,
@@ -40,7 +43,7 @@ const LandingBannerSection = () => {
       <motion.div
         className="my-6 mx-auto p-2  md:m-0 relative "
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={revealed ? { opacity: 1 } : undefined}
         transition={{ delay: 0.2, duration: 0.5 }}
       >
         <Image
@@ -53,7 +56,7 @@ const LandingBannerSection = () => {
         <motion.div
           className="text-3xl cursor-pointer -left-2.75 -bottom-1 z-1 absolute w-40 md:w-70 md:text-6xl md:-left-7.5 md:-bottom-3  "
           // animate={isWaving ? { rotate: [0, 14, -8, 14, -4, 10, 0] } : { rotate: 0 }}
-          animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
+          animate={revealed ? { rotate: [0, 14, -8, 14, -4, 10, 0] } : undefined}
           transition={{
             duration: 2,
             delay: 0.3,

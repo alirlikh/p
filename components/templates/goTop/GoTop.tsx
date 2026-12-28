@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { useLenis } from 'lenis/react';
 import { ArrowUpIcon } from '@/components/materials/icons/ArrowUp.icon';
 
 function GoTop() {
   const [isVisible, setIsVisible] = useState<boolean>(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -20,11 +22,8 @@ function GoTop() {
   }, []);
 
   const scrollToTop = useCallback(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  }, []);
+    lenis?.scrollTo(0, { lerp: 0.15 });
+  }, [lenis]);
 
   const jumpAnimation = useMemo(() => {
     return {

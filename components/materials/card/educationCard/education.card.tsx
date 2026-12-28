@@ -4,6 +4,7 @@ import { IEducation } from "@/data";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { FC } from "react";
+import { useEntranceReveal } from "@/components/materials/entrance/useEntranceReveal";
 
 export interface EducationCardProps {
   index: number;
@@ -11,6 +12,7 @@ export interface EducationCardProps {
 }
 
 const EducationCard: FC<EducationCardProps> = ({ education, index }) => {
+  const revealed = useEntranceReveal();
   const fadeInAnimationVariants = {
     initial: {
       opacity: 0,
@@ -30,7 +32,7 @@ const EducationCard: FC<EducationCardProps> = ({ education, index }) => {
       className="flex flex-col items-start py-4 my-8 md:py-6 px-6 border-2 border-gray-700 rounded-[40px] md:flex-row md:justify-between md:items-center md:mb-0 md:mt-12  max-w-screen-2xl mx-auto"
       variants={fadeInAnimationVariants}
       initial="initial"
-      whileInView="animate"
+      whileInView={revealed ? "animate" : undefined}
       custom={index}
     >
       <div className="flex flex-col p-1 mx-4 *:p-1 *:pl-0">

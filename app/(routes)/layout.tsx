@@ -2,7 +2,16 @@ import type { Metadata } from 'next';
 import { Raleway } from 'next/font/google';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import { Toaster } from '@/components/materials/feedback/Toast';
+import LenisProvider from '@/components/materials/lenis/LenisProvider';
+import CursorFollower from '@/components/materials/cursor/CursorFollower';
+import ScrollProgressBar from '@/components/materials/feedback/ScrollProgressBar';
+import SiteEntrance from '@/components/materials/entrance/SiteEntrance';
 import './globals.css';
+
+// Runs before first paint: shows the entrance stage on every full page load and route,
+// except for reduced-motion users. The timeout is a safety net so the page can never stay
+// covered if hydration or the entrance script fails.
+const entranceScript = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.dataset.entrance='pending';setTimeout(function(){if(d.dataset.entrance)d.removeAttribute('data-entrance')},3500)}catch(e){}})();`;
 
 const ralewaySans = Raleway({
   variable: '--font-raleway-sans',
@@ -54,9 +63,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className={`${ralewaySans.variable}  antialiased`}>
-        {children}
+        <script dangerouslySetInnerHTML={{ __html: entranceScript }} />
+        <ScrollProgressBar />
+        <LenisProvider>
+          <CursorFollower />
+          <SiteEntrance />
+          {children}
+        </LenisProvider>
         <Toaster />
       </body>
     </html>

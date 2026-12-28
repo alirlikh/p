@@ -4,13 +4,15 @@ import { motion } from "framer-motion";
 import ProjectCard from "../../card/projectCard/Project.card";
 import { IProject } from "@/data";
 import { FC } from "react";
+import { useEntranceReveal } from "@/components/materials/entrance/useEntranceReveal";
 
 export interface ProjectListProps {
   projects:IProject[]
 }
 
 const ProjectList:FC<ProjectListProps> =  ({projects}) => {
-  
+  const revealed = useEntranceReveal();
+
   const animationVariants = {
     initial: {
       y: -100,
@@ -30,7 +32,7 @@ const ProjectList:FC<ProjectListProps> =  ({projects}) => {
     <motion.div
       variants={animationVariants}
       initial={"initial"}
-      animate={"animate"}
+      animate={revealed ? "animate" : undefined}
       className="py-16 mx-auto flex flex-row items-center justify-center flex-wrap"
     >
       {projects?.map((project: IProject, index: number) => {

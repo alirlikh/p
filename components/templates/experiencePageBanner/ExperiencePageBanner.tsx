@@ -2,13 +2,16 @@
 
 import DownloadButton from "@/components/materials/button/downloadButton/Download.button";
 import { motion } from "framer-motion";
+import { useEntranceReveal } from "@/components/materials/entrance/useEntranceReveal";
 
 const ExperiencePageBanner = () => {
+  const revealed = useEntranceReveal();
+
   return (
     <motion.div
       className="flex flex-col items-center *:m-4 mb-16 text-center max-w-3xl"
       initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      animate={revealed ? { y: 0, opacity: 1 } : undefined}
       transition={{
         delay: 0.1,
         duration: 0.7,

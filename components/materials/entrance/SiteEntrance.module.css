@@ -1,0 +1,212 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: none;
+  overflow: hidden;
+  background: var(--color-gray-900, #0c0c0d);
+  color: var(--color-white, #fff);
+  cursor: default;
+}
+
+:global(html[data-entrance]) .stage {
+  display: block;
+}
+
+:global(html[data-entrance]) body {
+  overflow: hidden;
+}
+
+:global(html[data-entrance='pending']) main {
+  transform-origin: 50% 30%;
+  animation: pageSettle 900ms cubic-bezier(0.76, 0, 0.24, 1) 1350ms backwards;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-gray-900, #0c0c0d);
+  will-change: transform;
+}
+
+.panelLeft {
+  clip-path: inset(0 50% 0 0);
+  animation: curtainLeft 900ms cubic-bezier(0.76, 0, 0.24, 1) 1350ms both;
+}
+
+.panelRight {
+  clip-path: inset(0 0 0 50%);
+  animation: curtainRight 900ms cubic-bezier(0.76, 0, 0.24, 1) 1350ms both;
+}
+
+.panelInner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 3vh, 2.5rem);
+  text-align: center;
+}
+
+.name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(3.25rem, 15vw, 14rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+}
+
+.line {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.charMask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.15em 0;
+  margin: -0.15em 0;
+}
+
+.char {
+  display: inline-block;
+  animation: charRise 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 30ms);
+  will-change: transform;
+}
+
+.dot {
+  color: var(--color-purple-300, rgb(178 146 255));
+}
+
+.role {
+  font-size: clamp(0.75rem, 1.1vw, 0.9375rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-gray-300, rgb(200 200 200));
+  animation: roleIn 500ms cubic-bezier(0.16, 1, 0.3, 1) 380ms both;
+}
+
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  pointer-events: none;
+  background: var(--color-purple-300, rgb(178 146 255));
+  animation: seam 1100ms ease 300ms both;
+}
+
+/* Skip: any interaction restarts the partition on a short clock instead of the full hold. */
+:global(html[data-entrance='skipping']) .panelLeft {
+  animation-name: curtainLeftFast;
+  animation-delay: 0ms;
+  animation-duration: 350ms;
+}
+
+:global(html[data-entrance='skipping']) .panelRight {
+  animation-name: curtainRightFast;
+  animation-delay: 0ms;
+  animation-duration: 350ms;
+}
+
+:global(html[data-entrance='skipping']) .seam {
+  display: none;
+}
+
+:global(html[data-entrance='skipping']) main {
+  animation: none;
+}
+
+@keyframes curtainLeft {
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes curtainRight {
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes curtainLeftFast {
+  to {
+    transform: translateX(-101%);
+  }
+}
+
+@keyframes curtainRightFast {
+  to {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes charRise {
+  from {
+    transform: translateY(120%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes roleIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+}
+
+@keyframes seam {
+  0% {
+    opacity: 0;
+  }
+  35%,
+  72% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pageSettle {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    display: none !important;
+  }
+
+  :global(html[data-entrance]) body {
+    overflow: auto;
+  }
+
+  :global(html[data-entrance='pending']) main {
+    animation: none;
+  }
+}

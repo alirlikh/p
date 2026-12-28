@@ -1,17 +1,18 @@
 import TechnologiesSlider from "@/components/materials/sliders/technologiesSlider/Technologies.slider";
 import getTechnology from "@/data/server/getTechnologies";
+import { AnimatedHeading, FadeInWrapper } from "./AnimatedTechnologies";
 
 const TechnologiesSection = async () => {
   const technologies = await getTechnology();
 
   return (
     <section className="mt-60 mb-20">
-      <div className="md:my-16 my-9 sm:my-10 flex justify-center items-center  sm:text-[30px] md:text-[50px] text-[20px] text-center ">
-        <h2 className="sm:max-w-87.5 md:max-w-125  max-w-75 md:leading-20">
-          The technologies I’ve been using...
-        </h2>
-      </div>
-      <TechnologiesSlider technologies={technologies} />
+      <AnimatedHeading>
+        The technologies I’ve been using...
+      </AnimatedHeading>
+      <FadeInWrapper>
+        <TechnologiesSlider technologies={technologies} />
+      </FadeInWrapper>
     </section>
   );
 };
