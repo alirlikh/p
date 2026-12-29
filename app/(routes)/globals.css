@@ -19,6 +19,7 @@
   --c-white: #211d2b;
   --c-purple-300: #7c3aed;
   --c-purple-200: #8b5cf6;
+  --c-xp-shadow: #cdc4e8;
 }
 
 .dark {
@@ -37,6 +38,7 @@
   --c-white: rgb(255 255 255);
   --c-purple-300: rgb(178 146 255);
   --c-purple-200: rgb(233 213 255);
+  --c-xp-shadow: #202020;
 }
 
 @theme {
