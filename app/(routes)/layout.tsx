@@ -13,6 +13,10 @@ import './globals.css';
 // covered if hydration or the entrance script fails.
 const entranceScript = `(function(){try{var d=document.documentElement;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.dataset.entrance='pending';setTimeout(function(){if(d.dataset.entrance)d.removeAttribute('data-entrance')},3500)}catch(e){}})();`;
 
+// Runs before first paint: applies the saved theme or the system preference as a `.dark` class,
+// so the user never sees a flash of the wrong theme.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)}catch(e){}})();`;
+
 const ralewaySans = Raleway({
   variable: '--font-raleway-sans',
   subsets: ['latin'],
@@ -66,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className={`${ralewaySans.variable}  antialiased`}>
         <script dangerouslySetInnerHTML={{ __html: entranceScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <ScrollProgressBar />
         <LenisProvider>
           <CursorFollower />

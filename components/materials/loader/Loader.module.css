@@ -11,7 +11,7 @@
 .dot3 {
   width: 20px;
   height: 20px;
-  background-color: #fff;
+  background-color: var(--c-white);
   border-radius: 50%;
   margin: 0 5px;
   animation: loaderAnimation 0.8s infinite;

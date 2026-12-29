@@ -3,6 +3,7 @@ import { GithubIcon } from '../icons/Github.icon';
 import { LinkdinIcon } from '../icons/Linkdin.icon';
 import { MailIcon } from '../icons/Mail.icon';
 import NavLink from '../link/navLink/Nav.link';
+import ThemeToggle from './ThemeToggle';
 
 export interface IMenu {
   id: number;
@@ -67,6 +68,9 @@ export default function Header() {
               </li>
             )
           )}
+          <li className="hidden md:flex flex-row items-center justify-between m-0 p-1">
+            <ThemeToggle />
+          </li>
         </ul>
       </nav>
     </header>
