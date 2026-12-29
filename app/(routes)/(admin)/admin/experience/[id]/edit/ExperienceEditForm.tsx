@@ -25,10 +25,7 @@ interface ExperienceEditFormProps {
     duties: Array<{
       id: string;
       name: string;
-      duties: Array<{
-        id: string;
-        duty: string;
-      }>;
+      duties: string[];
     }>;
   };
 }
@@ -53,7 +50,7 @@ export default function ExperienceEditForm({ experience }: ExperienceEditFormPro
     experience.duties.map((d) => ({
       id: d.id,
       name: d.name,
-      duties: d.duties.map((item) => item.duty),
+      duties: d.duties,
     }))
   );
 

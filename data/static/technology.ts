@@ -1,5 +1,5 @@
 export interface ITechnology {
-  id: number;
+  id: string | number;
   name: string;
   items: ITechnologyItem[];
 }

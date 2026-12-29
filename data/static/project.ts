@@ -1,5 +1,5 @@
 export interface IProject {
-  id: number;
+  id: string | number;
   name: string;
   image: string;
   githubUrl: string;

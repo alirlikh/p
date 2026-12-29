@@ -64,6 +64,9 @@ const mocks = vi.hoisted(() => ({
       update: vi.fn(),
       delete: vi.fn(),
     },
+    technology: {
+      findMany: vi.fn(),
+    },
   },
 }));
 
@@ -102,6 +105,7 @@ beforeEach(() => {
   mocks.prisma.education.findMany.mockResolvedValue([]);
   mocks.prisma.experience.findMany.mockResolvedValue([]);
   mocks.prisma.project.findMany.mockResolvedValue([]);
+  mocks.prisma.technology.findMany.mockResolvedValue([]);
 });
 
 afterEach(() => {

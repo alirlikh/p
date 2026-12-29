@@ -3,6 +3,7 @@
 
 generator client {
   provider = "prisma-client-js"
+  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -130,6 +131,39 @@ model Education {
   updatedAt     DateTime @updatedAt
 
   @@map("educations")
+}
+
+model Technology {
+  id        String           @id @default(cuid())
+  name      String
+  order     Int              @default(0)
+  items     TechnologyItem[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@map("technologies")
+}
+
+model TechnologyItem {
+  id           String     @id @default(cuid())
+  name         String
+  url          String
+  order        Int        @default(0)
+  technologyId String
+  technology   Technology @relation(fields: [technologyId], references: [id], onDelete: Cascade)
+
+  @@index([technologyId])
+  @@map("technology_items")
+}
+
+model SiteSeo {
+  id            Int      @id @default(1)
+  description   String
+  descriptionFa String
+  keywords      String[]
+  updatedAt     DateTime @updatedAt
+
+  @@map("site_seo")
 }
 
 // Blog Post model

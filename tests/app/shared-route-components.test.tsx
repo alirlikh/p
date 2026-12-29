@@ -1,4 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import type { ComponentType } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getAppMocks } from './app-test-mocks';
 import RootLayout, { generateMetadata } from '@/app/(routes)/layout';
@@ -43,6 +44,25 @@ vi.mock('@/components/templates/routinBanner/RoutinBanner', () => ({
 }));
 vi.mock('@/components/templates/technologiesSection/TechnologiesSection', () => ({
   default: () => <div data-testid="technologies-section" />,
+}));
+vi.mock('@/data/server/getSiteSeo', () => ({
+  default: async () => ({
+    description: 'Test SEO description',
+    descriptionFa: 'توضیحات آزمون',
+    keywords: ['test'],
+  }),
+}));
+vi.mock('next/dynamic', () => ({
+  default: (loader: () => Promise<{ default: ComponentType }>) => {
+    const source = loader.toString();
+    if (source.includes('ExperienceSliderSection')) {
+      return () => <div data-testid="experience-slider" />;
+    }
+    if (source.includes('TechnologiesSection')) {
+      return () => <div data-testid="technologies-section" />;
+    }
+    return () => null;
+  },
 }));
 
 afterEach(() => {

@@ -44,11 +44,11 @@ const EducationCard: FC<EducationCardProps> = ({ education, index }) => {
         </p>
         <span className="text-gray-400 text-[14px] md:text-[16px]">
           <time>
-            {education.startTime} - {education.GraduateTime}
+            {education.startTime} - {education.graduateTime}
           </time>
         </span>
       </div>
-      {education.certifcate && (
+      {education.certificate && (
         <div className="text-green-300 p-3 text-[20px] leading-5 m-4 ">
           <Link href={"#"} passHref>
             View Certifcate

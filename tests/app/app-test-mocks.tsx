@@ -23,6 +23,8 @@ const appMocks = {
     education: { findMany: vi.fn(), findUnique: vi.fn() },
     experience: { findMany: vi.fn(), findUnique: vi.fn() },
     project: { findMany: vi.fn(), findUnique: vi.fn() },
+    technology: { findMany: vi.fn() },
+    siteSeo: { findUnique: vi.fn() },
   },
 };
 
@@ -54,6 +56,8 @@ export function resetAppMocks() {
   appMocks.prisma.experience.findUnique.mockResolvedValue(null);
   appMocks.prisma.project.findMany.mockResolvedValue([]);
   appMocks.prisma.project.findUnique.mockResolvedValue(null);
+  appMocks.prisma.technology.findMany.mockResolvedValue([]);
+  appMocks.prisma.siteSeo.findUnique.mockResolvedValue(null);
   mockFetch.mockResolvedValue({ ok: true, json: async () => [] });
   vi.stubGlobal('fetch', mockFetch);
 }

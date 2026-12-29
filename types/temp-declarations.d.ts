@@ -2,29 +2,6 @@
 // This file will be ignored once you run: npm install
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-declare module '@prisma/client' {
-  export class PrismaClient {
-    post: any;
-    category: any;
-    tag: any;
-    user: any;
-    account: any;
-    session: any;
-    verificationToken: any;
-    project: any;
-    experience: any;
-    experienceDuty: any;
-    education: any;
-    $transaction: any;
-    $disconnect: any;
-  }
-
-  export enum Role {
-    USER = 'USER',
-    ADMIN = 'ADMIN',
-  }
-}
-
 declare module 'next-auth' {
   export default function NextAuth(config: any): any;
   export function auth(): Promise<any>;

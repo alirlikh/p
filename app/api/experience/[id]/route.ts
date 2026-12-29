@@ -43,9 +43,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
           data: {
             name: duty.name,
             experienceId: id,
-            duties: {
-              create: duty.duties.map((d: any) => ({ duty: d })), // eslint-disable-line @typescript-eslint/no-explicit-any
-            },
+            duties: duty.duties,
           },
         });
       }
@@ -54,11 +52,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     const finalExperience = await prisma.experience.findUnique({
       where: { id },
       include: {
-        duties: {
-          include: {
-            duties: true,
-          },
-        },
+        duties: true,
       },
     });
 

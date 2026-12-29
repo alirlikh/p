@@ -1,5 +1,5 @@
 import 'next-auth';
-import { Role } from '@prisma/client';
+import { Role } from '@/generated/prisma';
 
 declare module 'next-auth' {
   interface Session {

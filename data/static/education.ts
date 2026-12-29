@@ -1,11 +1,11 @@
 export interface IEducation {
-  id: number;
+  id: string | number;
   degree: string;
   degreeTitle: string;
   college: string;
   startTime: string;
-  GraduateTime: string;
-  certifcate: null | string;
+  graduateTime: string;
+  certificate: null | string;
 }
 
 export const educations: IEducation[] = [
@@ -15,8 +15,8 @@ export const educations: IEducation[] = [
     degreeTitle: "Computer Engineering",
     college: "Tabriz University",
     startTime: "Sep 2019",
-    GraduateTime: "Aug 2023",
-    certifcate: null,
+    graduateTime: "Aug 2023",
+    certificate: null,
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ export const educations: IEducation[] = [
     degreeTitle: "Mathematics",
     college: "Allameh Helli High School",
     startTime: "Oct 2013",
-    GraduateTime: "Jun 2019",
-    certifcate: null,
+    graduateTime: "Jun 2019",
+    certificate: null,
   },
 ];

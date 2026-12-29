@@ -1,4 +1,5 @@
 import { cleanup, render, screen } from '@testing-library/react';
+import type { ComponentType } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getAppMocks, mockFetch } from './app-test-mocks';
 import EducationPage from '@/app/(routes)/(main)/education/page';
@@ -48,6 +49,18 @@ vi.mock('@/components/materials/blogContent/BlogPostContent', () => ({
 }));
 vi.mock('@/components/materials/blogContent/ShareButton', () => ({
   default: () => <button type="button">Share</button>,
+}));
+vi.mock('next/dynamic', () => ({
+  default: (loader: () => Promise<{ default: ComponentType }>) => {
+    const source = loader.toString();
+    if (source.includes('BlogListSection')) {
+      return () => <div data-testid="blog-list-section" />;
+    }
+    if (source.includes('BlogPostContent')) {
+      return () => <div data-testid="blog-post-content" />;
+    }
+    return () => null;
+  },
 }));
 
 afterEach(() => {

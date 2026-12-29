@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Raleway } from 'next/font/google';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
+import getSiteSeo from '@/data/server/getSiteSeo';
 import { Toaster } from '@/components/materials/feedback/Toast';
 import LenisProvider from '@/components/materials/lenis/LenisProvider';
 import CursorFollower from '@/components/materials/cursor/CursorFollower';
@@ -23,6 +24,7 @@ const ralewaySans = Raleway({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
+  const { description, keywords } = await getSiteSeo();
   const metaTitle = `${SITE_NAME} | Frontend Developer`;
   const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -30,22 +32,30 @@ export async function generateMetadata(): Promise<Metadata> {
       default: metaTitle,
       template: `%s | ${SITE_NAME}`,
     },
-    description: SITE_DESCRIPTION,
+    description,
+    keywords,
+    alternates: {
+      languages: {
+        'fa-IR': '/',
+        en: '/',
+      },
+    },
     authors: [{ name: SITE_NAME }],
     creator: SITE_NAME,
     openGraph: {
       title: metaTitle,
-      description: SITE_DESCRIPTION,
+      description,
       url: SITE_URL,
       siteName: SITE_NAME,
       type: 'website',
       locale: 'en_US',
+      alternateLocale: ['fa_IR'],
       images: [{ url: '/images/avatar.jpg', alt: SITE_NAME }],
     },
     twitter: {
       card: 'summary_large_image',
       title: metaTitle,
-      description: SITE_DESCRIPTION,
+      description,
       images: ['/images/avatar.jpg'],
     },
 
