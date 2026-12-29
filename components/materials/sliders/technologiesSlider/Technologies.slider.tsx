@@ -46,11 +46,11 @@ const TechnologiesSlider: FC<TechnologiesSliderProps> = ({ technologies }) => {
       {slides.map((slide: ITechnology, index: number) => (
         <SwiperSlide
           key={`${slide.id}-${index}`}
-          className="px-5! shadow-sm
+          className="px-5 rounded-xl 
             transition-all!
             duration-200!
             hover:-translate-y-2
-            hover:shadow-xl"
+            "
         >
           <TechnologiesSliderCard slide={slide} />
         </SwiperSlide>
