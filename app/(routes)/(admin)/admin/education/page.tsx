@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Education } from '.prisma/client';
+import type { Education } from '@/generated/prisma';
 import prisma from '@/lib/prisma';
 import Button from '@/components/materials/form/Button';
 import DeleteEducationClient from './DeleteEducationClient';
@@ -33,7 +33,9 @@ async function EducationList() {
                   <th className="px-6 py-4 text-sm font-semibold text-gray-400">Degree / Title</th>
                   <th className="px-6 py-4 text-sm font-semibold text-gray-400">College</th>
                   <th className="px-6 py-4 text-sm font-semibold text-gray-400">Period</th>
-                  <th className="px-6 py-4 text-sm font-semibold text-gray-400 text-right">Actions</th>
+                  <th className="px-6 py-4 text-sm font-semibold text-gray-400 text-right">
+                    Actions
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-700">
