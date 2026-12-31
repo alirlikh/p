@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.4.0](https://github.com/alirlikh/p/compare/v1.3.1...v1.4.0) (2026-12-31)
+
+
+### Features
+
+* add lenis for site animation ([2f55064](https://github.com/alirlikh/p/commit/2f550642912cb2110d1348280c6c3dafca38ad98))
+* add light mode ([2087668](https://github.com/alirlikh/p/commit/2087668acddee936bdd58dff901efc4965771dc8))
+* get seo from db ([e51dc67](https://github.com/alirlikh/p/commit/e51dc67eb48822e1c7a4c52c49835e5c8b82636d))
+
+
+### Bug Fixes
+
+* favicon ([505173a](https://github.com/alirlikh/p/commit/505173a77d4a5d362d6b3d81c96ff36825fafe14))
+* icon ([f71985c](https://github.com/alirlikh/p/commit/f71985c80fb0f7a6c138b58c1e17949a0d0d8268))
+* lint error ([fa1e5a1](https://github.com/alirlikh/p/commit/fa1e5a1b23932bd02f9752719b35c0a4dc188146))
+* tech slider shadow ([65e7746](https://github.com/alirlikh/p/commit/65e774651814c4367c632e76f56ed4a07f9ae354))
+* xp section shadow ([05e7634](https://github.com/alirlikh/p/commit/05e763404cef4cea6c9451427150b57d1307d10c))
+
 ### [1.3.1](https://github.com/alirlikh/p/compare/v1.3.0...v1.3.1) (2026-12-04)
 
 
