@@ -54,10 +54,14 @@ vi.mock('next/dynamic', () => ({
   default: (loader: () => Promise<{ default: ComponentType }>) => {
     const source = loader.toString();
     if (source.includes('BlogListSection')) {
-      return () => <div data-testid="blog-list-section" />;
+      return function BlogListSectionStub() {
+        return <div data-testid="blog-list-section" />;
+      };
     }
     if (source.includes('BlogPostContent')) {
-      return () => <div data-testid="blog-post-content" />;
+      return function BlogPostContentStub() {
+        return <div data-testid="blog-post-content" />;
+      };
     }
     return () => null;
   },

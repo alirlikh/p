@@ -56,10 +56,14 @@ vi.mock('next/dynamic', () => ({
   default: (loader: () => Promise<{ default: ComponentType }>) => {
     const source = loader.toString();
     if (source.includes('ExperienceSliderSection')) {
-      return () => <div data-testid="experience-slider" />;
+      return function ExperienceSliderStub() {
+        return <div data-testid="experience-slider" />;
+      };
     }
     if (source.includes('TechnologiesSection')) {
-      return () => <div data-testid="technologies-section" />;
+      return function TechnologiesSectionStub() {
+        return <div data-testid="technologies-section" />;
+      };
     }
     return () => null;
   },
