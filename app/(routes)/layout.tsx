@@ -60,7 +60,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
 
     other: {
-      'app-version': 'v1.3.1',
+      'app-version': 'v1.4.0',
     },
   };
 
