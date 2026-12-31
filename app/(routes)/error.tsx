@@ -19,10 +19,10 @@ export default function Error({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h2 className="mb-4 text-2xl font-bold text-gray-900 dark:text-white">
+        <h2 className="mb-4 text-2xl font-bold text-white">
           Something went wrong!
         </h2>
-        <p className="mb-6 text-gray-600 dark:text-gray-400">
+        <p className="mb-6 text-gray-400">
           We apologize for the inconvenience. An error occurred while processing your request.
         </p>
         <div className="flex gap-4 justify-center">
@@ -34,7 +34,7 @@ export default function Error({
           </button>
           <Link
             href="/"
-            className="rounded-lg border border-gray-300 px-6 py-3 transition-all hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800"
+            className="rounded-lg border border-gray-700 px-6 py-3 text-white transition-all hover:bg-gray-800"
           >
             Go home
           </Link>
