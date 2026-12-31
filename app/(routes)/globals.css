@@ -71,6 +71,16 @@ body {
   font-family: Raleway, "Raleway Fallback", sans-serif;
 }
 
+/* Smoothly fades the page background/foreground when the theme toggles.
+   Only on body (not a global *) so hover transitions on buttons/links stay snappy. */
+body,
+body * {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease;
+}
+
 a {
   @apply no-underline;
   @apply transition-all duration-150 hover:brightness-[0.6];
