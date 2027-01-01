@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.5.0](https://github.com/alirlikh/p/compare/v1.4.1...v1.5.0) (2027-01-01)
+
+
+### Features
+
+* add animation for theme toggle ([7f389fd](https://github.com/alirlikh/p/commit/7f389fdaeaae3240e554843be6a3541cf2c3497f))
+* add file uploder ([c2c8924](https://github.com/alirlikh/p/commit/c2c8924b7cb748f61f922d85e954d710a4382162))
+* add playwright ([3f81fd3](https://github.com/alirlikh/p/commit/3f81fd33235f433c2bdceb290b0b8bf4ab7a0b62))
+* add seo section on admin panel ([324e5f7](https://github.com/alirlikh/p/commit/324e5f7a624b46c46f1ee8e472cc41446e02aefd))
+* add tech section on admin panel ([bf644be](https://github.com/alirlikh/p/commit/bf644beed67275767a15dac7ff7cc51fb39e86ce))
+
+
+### Bug Fixes
+
+* error pages style on light mode ([e1ffda9](https://github.com/alirlikh/p/commit/e1ffda982f87a86a86358285ae97f415a6fc212f))
+
 ### [1.4.1](https://github.com/alirlikh/p/compare/v1.4.0...v1.4.1) (2026-12-31)
 
 
