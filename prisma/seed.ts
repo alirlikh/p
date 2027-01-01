@@ -3,7 +3,7 @@ import { projects } from '../data/static/project.ts';
 import { experiences } from '../data/static/experience.ts';
 import { educations } from '../data/static/education.ts';
 import { technology } from '../data/static/technology.ts';
-import { SITE_DESCRIPTION, SITE_DESCRIPTION_FA, SITE_KEYWORDS } from '../lib/site.ts';
+import { SITE_NAME, SITE_DESCRIPTION, SITE_DESCRIPTION_FA, SITE_KEYWORDS } from '../lib/site.ts';
 
 const prisma = new PrismaClient();
 
@@ -90,12 +90,14 @@ async function main() {
   await prisma.siteSeo.upsert({
     where: { id: 1 },
     update: {
+      title: SITE_NAME,
       description: SITE_DESCRIPTION,
       descriptionFa: SITE_DESCRIPTION_FA,
       keywords: SITE_KEYWORDS,
     },
     create: {
       id: 1,
+      title: SITE_NAME,
       description: SITE_DESCRIPTION,
       descriptionFa: SITE_DESCRIPTION_FA,
       keywords: SITE_KEYWORDS,

@@ -102,6 +102,12 @@ export default async function AdminLayout({ children }: { children: ReactNode })
               >
                 🛠️ Technologies
               </Link>
+              <Link
+                href="/admin/seo"
+                className="block px-4 py-3 rounded-lg hover:bg-gray-800 transition-all"
+              >
+                🔍 SEO
+              </Link>
             </div>
             <div className="pt-4 mt-4 border-t border-gray-700">
               <Link

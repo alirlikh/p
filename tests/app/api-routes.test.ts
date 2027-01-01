@@ -15,6 +15,7 @@ import * as tag from '@/app/api/blog/tags/[id]/route';
 import * as technology from '@/app/api/technology/route';
 import * as technologyById from '@/app/api/technology/[id]/route';
 import { GET as technologyGet } from '@/app/api/technology/route';
+import * as seo from '@/app/api/seo/route';
 
 const mocks = vi.hoisted(() => ({
   requireAdmin: vi.fn(),
@@ -73,6 +74,10 @@ const mocks = vi.hoisted(() => ({
       update: vi.fn(),
       delete: vi.fn(),
     },
+    siteSeo: {
+      findUnique: vi.fn(),
+      upsert: vi.fn(),
+    },
   },
 }));
 
@@ -127,6 +132,7 @@ describe('public API route handlers', () => {
     ['blog categories collection', () => categories.GET()],
     ['blog tags collection', () => tags.GET()],
     ['technology collection', () => technologyGet()],
+    ['seo collection', () => seo.GET()],
   ])('responds successfully from the %s GET route', async (_name, invoke) => {
     const response = await invoke();
     expect(response.status).toBe(200);
@@ -186,6 +192,7 @@ describe('admin-only API mutations', () => {
     ['technology POST', () => technology.POST(adminRequest())],
     ['technology PATCH', () => technologyById.PATCH(adminRequest(), idParams)],
     ['technology DELETE', () => technologyById.DELETE(adminRequest(), idParams)],
+    ['seo PUT', () => seo.PUT(adminRequest())],
   ];
 
   it.each(protectedHandlers)('rejects unauthenticated %s', async (_name, invoke) => {
@@ -274,6 +281,49 @@ describe('admin-only API mutations', () => {
 
     expect(response.status).toBe(404);
     await expect(response.json()).resolves.toMatchObject({ error: 'Technology not found' });
+  });
+
+  it('upserts the site SEO row on admin PUT', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+    mocks.prisma.siteSeo.upsert.mockResolvedValue({ id: 1 });
+
+    const response = await seo.PUT(
+      adminRequest({
+        title: 'Alireza Jalili | Frontend Developer',
+        description: 'Frontend developer',
+        descriptionFa: 'توسعه‌دهنده فرانت‌اند',
+        keywords: ['React', 'Next.js'],
+      })
+    );
+
+    expect(response.status).toBe(200);
+    expect(mocks.prisma.siteSeo.upsert).toHaveBeenCalledWith({
+      where: { id: 1 },
+      update: {
+        title: 'Alireza Jalili | Frontend Developer',
+        description: 'Frontend developer',
+        descriptionFa: 'توسعه‌دهنده فرانت‌اند',
+        keywords: ['React', 'Next.js'],
+      },
+      create: {
+        id: 1,
+        title: 'Alireza Jalili | Frontend Developer',
+        description: 'Frontend developer',
+        descriptionFa: 'توسعه‌دهنده فرانت‌اند',
+        keywords: ['React', 'Next.js'],
+      },
+    });
+  });
+
+  it('rejects an empty SEO description before upserting', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+
+    const response = await seo.PUT(
+      adminRequest({ description: '', descriptionFa: 'توضیحات', keywords: ['React'] })
+    );
+
+    expect(response.status).toBe(400);
+    expect(mocks.prisma.siteSeo.upsert).not.toHaveBeenCalled();
   });
 
   it('returns paginated blog response shape', async () => {

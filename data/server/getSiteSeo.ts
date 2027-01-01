@@ -13,6 +13,7 @@ const getSiteSeo = unstable_cache(
     // Fallback to constants so the site boots before seeding
     return {
       id: 1,
+      title: null,
       description: SITE_DESCRIPTION,
       descriptionFa: SITE_DESCRIPTION_FA,
       keywords: SITE_KEYWORDS,
@@ -20,7 +21,7 @@ const getSiteSeo = unstable_cache(
     };
   },
   ['site-seo'],
-  { revalidate: 3600 }
+  { revalidate: 3600, tags: ['site-seo'] }
 );
 
 export default getSiteSeo;

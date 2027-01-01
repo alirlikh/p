@@ -24,8 +24,8 @@ const ralewaySans = Raleway({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { description, keywords } = await getSiteSeo();
-  const metaTitle = `${SITE_NAME} | Frontend Developer`;
+  const { title, description, keywords } = await getSiteSeo();
+  const metaTitle = title || `${SITE_NAME} | Frontend Developer`;
   const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {

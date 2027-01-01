@@ -56,3 +56,21 @@ export const CreateTechnologySchema = z.object({
 });
 
 export const UpdateTechnologySchema = CreateTechnologySchema.partial();
+
+// Site SEO Validation
+export const SiteSeoSchema = z.object({
+  title: z
+    .string()
+    .max(120, 'Title must be less than 120 characters')
+    .optional()
+    .nullable(),
+  description: z
+    .string()
+    .min(1, 'Description is required')
+    .max(300, 'Description must be less than 300 characters'),
+  descriptionFa: z
+    .string()
+    .min(1, 'Persian description is required')
+    .max(300, 'Persian description must be less than 300 characters'),
+  keywords: z.array(z.string().min(1)).min(1, 'At least one keyword is required'),
+});

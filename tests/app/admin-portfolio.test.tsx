@@ -21,6 +21,7 @@ import NewTechnologyPage from '@/app/(routes)/(admin)/admin/technology/new/page'
 import EditTechnologyPage from '@/app/(routes)/(admin)/admin/technology/[id]/edit/page';
 import TechnologyForm from '@/app/(routes)/(admin)/admin/technology/TechnologyForm';
 import DeleteTechnologyClient from '@/app/(routes)/(admin)/admin/technology/DeleteTechnologyClient';
+import SeoForm from '@/app/(routes)/(admin)/admin/seo/SeoForm';
 
 vi.mock('@/lib/prisma', async () => {
   const { getAppMocks } = await import('./app-test-mocks');
@@ -267,6 +268,42 @@ describe('technology administration', () => {
       { name: 'Next js', url: '/images/next.svg' },
       { name: 'React', url: '/images/react.svg' },
     ]);
+  });
+});
+
+describe('seo administration', () => {
+  const seo = {
+    title: 'Alireza Jalili | Frontend Developer',
+    description: 'Frontend developer',
+    descriptionFa: 'توسعه‌دهنده فرانت‌اند',
+    keywords: ['React', 'Next.js'],
+  };
+
+  it('renders existing SEO values', () => {
+    render(<SeoForm seo={seo} />);
+    expect(screen.getByDisplayValue('Frontend developer')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('React, Next.js')).toBeInTheDocument();
+  });
+
+  it('submits keywords split back into an array', async () => {
+    render(<SeoForm seo={seo} />);
+
+    fireEvent.change(screen.getByDisplayValue('React, Next.js'), {
+      target: { value: ' React , Next.js , ' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Save SEO/ }));
+
+    await vi.waitFor(() => expect(appMocks.router.refresh).toHaveBeenCalled());
+
+    const [url, init] = mockFetch.mock.calls[0];
+    expect(url).toBe('/api/seo');
+    expect(init.method).toBe('PUT');
+    expect(JSON.parse(init.body)).toEqual({
+      title: 'Alireza Jalili | Frontend Developer',
+      description: 'Frontend developer',
+      descriptionFa: 'توسعه‌دهنده فرانت‌اند',
+      keywords: ['React', 'Next.js'],
+    });
   });
 });
 
