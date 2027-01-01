@@ -12,6 +12,8 @@ import * as categories from '@/app/api/blog/categories/route';
 import * as category from '@/app/api/blog/categories/[id]/route';
 import * as tags from '@/app/api/blog/tags/route';
 import * as tag from '@/app/api/blog/tags/[id]/route';
+import * as technology from '@/app/api/technology/route';
+import * as technologyById from '@/app/api/technology/[id]/route';
 import { GET as technologyGet } from '@/app/api/technology/route';
 
 const mocks = vi.hoisted(() => ({
@@ -66,6 +68,10 @@ const mocks = vi.hoisted(() => ({
     },
     technology: {
       findMany: vi.fn(),
+      findUnique: vi.fn(),
+      create: vi.fn(),
+      update: vi.fn(),
+      delete: vi.fn(),
     },
   },
 }));
@@ -177,6 +183,9 @@ describe('admin-only API mutations', () => {
     ['category DELETE', () => category.DELETE(adminRequest(), idParams)],
     ['tag PATCH', () => tag.PATCH(adminRequest(), idParams)],
     ['tag DELETE', () => tag.DELETE(adminRequest(), idParams)],
+    ['technology POST', () => technology.POST(adminRequest())],
+    ['technology PATCH', () => technologyById.PATCH(adminRequest(), idParams)],
+    ['technology DELETE', () => technologyById.DELETE(adminRequest(), idParams)],
   ];
 
   it.each(protectedHandlers)('rejects unauthenticated %s', async (_name, invoke) => {
@@ -195,6 +204,76 @@ describe('admin-only API mutations', () => {
 
     expect(response.status).toBe(400);
     expect(mocks.prisma.education.create).not.toHaveBeenCalled();
+  });
+
+  it('creates a technology group with items in submitted order', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+    mocks.prisma.technology.create.mockResolvedValue({ id: 'technology-1' });
+
+    const response = await technology.POST(
+      adminRequest({
+        name: 'Frontend',
+        order: 1,
+        items: [
+          { name: 'React', url: '/images/react.svg' },
+          { name: 'Next js', url: '/images/next.svg' },
+        ],
+      })
+    );
+
+    expect(response.status).toBe(201);
+    expect(mocks.prisma.technology.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: {
+          name: 'Frontend',
+          order: 1,
+          items: {
+            create: [
+              { name: 'React', url: '/images/react.svg', order: 0 },
+              { name: 'Next js', url: '/images/next.svg', order: 1 },
+            ],
+          },
+        },
+      })
+    );
+  });
+
+  it('replaces technology items atomically on PATCH', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+    mocks.prisma.technology.update.mockResolvedValue({ id: 'record-1' });
+
+    const response = await technologyById.PATCH(
+      adminRequest({ name: 'Frontend', items: [{ name: 'Vue', url: '/images/vue.svg' }] }),
+      idParams
+    );
+
+    expect(response.status).toBe(200);
+    expect(mocks.prisma.technology.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: 'record-1' },
+        data: {
+          name: 'Frontend',
+          items: {
+            deleteMany: {},
+            create: [{ name: 'Vue', url: '/images/vue.svg', order: 0 }],
+          },
+        },
+      })
+    );
+  });
+
+  it.each([
+    ['PATCH', () => technologyById.PATCH(adminRequest({ name: 'Frontend' }), idParams)],
+    ['DELETE', () => technologyById.DELETE(adminRequest(), idParams)],
+  ])('returns 404 for a missing technology on %s', async (_name, invoke) => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+    mocks.prisma.technology.update.mockRejectedValue({ code: 'P2025' });
+    mocks.prisma.technology.delete.mockRejectedValue({ code: 'P2025' });
+
+    const response = await invoke();
+
+    expect(response.status).toBe(404);
+    await expect(response.json()).resolves.toMatchObject({ error: 'Technology not found' });
   });
 
   it('returns paginated blog response shape', async () => {

@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { getAppMocks } from './app-test-mocks';
+import { getAppMocks, mockFetch } from './app-test-mocks';
 import EducationList from '@/app/(routes)/(admin)/admin/education/page';
 import CreateEducationForm from '@/app/(routes)/(admin)/admin/education/new/page';
 import EditEducationPage from '@/app/(routes)/(admin)/admin/education/[id]/edit/page';
@@ -16,6 +16,11 @@ import CreateProjectForm from '@/app/(routes)/(admin)/admin/project/new/page';
 import EditProjectPage from '@/app/(routes)/(admin)/admin/project/[id]/edit/page';
 import ProjectEditForm from '@/app/(routes)/(admin)/admin/project/[id]/edit/ProjectEditForm';
 import DeleteProjectClient from '@/app/(routes)/(admin)/admin/project/DeleteProjectClient';
+import TechnologyList from '@/app/(routes)/(admin)/admin/technology/page';
+import NewTechnologyPage from '@/app/(routes)/(admin)/admin/technology/new/page';
+import EditTechnologyPage from '@/app/(routes)/(admin)/admin/technology/[id]/edit/page';
+import TechnologyForm from '@/app/(routes)/(admin)/admin/technology/TechnologyForm';
+import DeleteTechnologyClient from '@/app/(routes)/(admin)/admin/technology/DeleteTechnologyClient';
 
 vi.mock('@/lib/prisma', async () => {
   const { getAppMocks } = await import('./app-test-mocks');
@@ -184,6 +189,87 @@ describe('project administration', () => {
   });
 });
 
+describe('technology administration', () => {
+  const technology = {
+    id: 'technology-1',
+    name: 'Frontend Technology',
+    order: 1,
+    items: [
+      { name: 'React', url: '/images/react.svg' },
+      { name: 'Next js', url: '/images/next.svg' },
+    ],
+  };
+
+  it('renders the empty list', async () => {
+    render(await TechnologyList());
+    expect(screen.getByText(/No technologies yet/)).toBeInTheDocument();
+  });
+
+  it('renders the list with items', async () => {
+    appMocks.prisma.technology.findMany.mockResolvedValue([
+      { ...technology, items: technology.items.map((item, i) => ({ ...item, id: `item-${i}` })) },
+    ]);
+    render(await TechnologyList());
+    expect(screen.getByText('Frontend Technology')).toBeInTheDocument();
+    expect(screen.getByText('Next js')).toBeInTheDocument();
+  });
+
+  it('renders the create form', () => {
+    render(<NewTechnologyPage />);
+    expect(screen.getByRole('heading', { name: 'Add Technology' })).toBeInTheDocument();
+  });
+
+  it('renders an edit form from the matching record', async () => {
+    appMocks.prisma.technology.findUnique.mockResolvedValue(technology);
+    expect(
+      await EditTechnologyPage({ params: Promise.resolve({ id: 'technology-1' }) })
+    ).toBeTruthy();
+  });
+
+  it('signals not-found for a missing technology record', async () => {
+    await expect(
+      EditTechnologyPage({ params: Promise.resolve({ id: 'missing' }) })
+    ).rejects.toThrow('not-found');
+  });
+
+  it('renders technology form values', () => {
+    render(<TechnologyForm technology={technology} />);
+    expect(screen.getByDisplayValue('Frontend Technology')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('React')).toBeInTheDocument();
+  });
+
+  it('reorders items with the up and down controls', () => {
+    render(<TechnologyForm technology={technology} />);
+
+    const inputs = () =>
+      Array.from(document.querySelectorAll('input')).map((input) => input.value);
+
+    expect(inputs().slice(-4)).toEqual(['React', '/images/react.svg', 'Next js', '/images/next.svg']);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Move item down' })[0]);
+    expect(inputs().slice(-4)).toEqual(['Next js', '/images/next.svg', 'React', '/images/react.svg']);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Move item up' })[1]);
+    expect(inputs().slice(-4)).toEqual(['React', '/images/react.svg', 'Next js', '/images/next.svg']);
+  });
+
+  it('submits items in their current order', async () => {
+    render(<TechnologyForm technology={technology} />);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Move item down' })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Save Changes/ }));
+
+    await vi.waitFor(() => expect(appMocks.router.push).toHaveBeenCalledWith('/admin/technology'));
+
+    const [, init] = mockFetch.mock.calls[0];
+    expect(init.method).toBe('PATCH');
+    expect(JSON.parse(init.body).items).toEqual([
+      { name: 'Next js', url: '/images/next.svg' },
+      { name: 'React', url: '/images/react.svg' },
+    ]);
+  });
+});
+
 describe('portfolio delete controls', () => {
   it.each([
     [
@@ -195,6 +281,10 @@ describe('portfolio delete controls', () => {
       <DeleteExperienceClient key="experience" id="experience-1" name="Developer" />,
     ],
     ['project', <DeleteProjectClient key="project" id="project-1" name="Portfolio" />],
+    [
+      'technology',
+      <DeleteTechnologyClient key="technology" id="technology-1" name="Frontend Technology" />,
+    ],
   ])('opens and cancels the delete confirmation for a %s', (_name, component) => {
     render(component);
 

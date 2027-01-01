@@ -42,3 +42,17 @@ export const CreateExperienceSchema = z.object({
 export const UpdateExperienceSchema = CreateExperienceSchema.partial().extend({
   duties: z.array(ExperienceDutySchema.extend({ id: z.string().optional() })).optional(),
 });
+
+// Technology Validation
+export const TechnologyItemSchema = z.object({
+  name: z.string().min(1, 'Item name is required').max(100, 'Name must be less than 100 characters'),
+  url: z.string().min(1, 'Item URL is required').max(500, 'URL must be less than 500 characters'),
+});
+
+export const CreateTechnologySchema = z.object({
+  name: z.string().min(1, 'Technology name is required').max(100, 'Name must be less than 100 characters'),
+  order: z.number().int().optional(),
+  items: z.array(TechnologyItemSchema).optional(),
+});
+
+export const UpdateTechnologySchema = CreateTechnologySchema.partial();

@@ -96,6 +96,12 @@ export default async function AdminLayout({ children }: { children: ReactNode })
               >
                 🎓 Education
               </Link>
+              <Link
+                href="/admin/technology"
+                className="block px-4 py-3 rounded-lg hover:bg-gray-800 transition-all"
+              >
+                🛠️ Technologies
+              </Link>
             </div>
             <div className="pt-4 mt-4 border-t border-gray-700">
               <Link
