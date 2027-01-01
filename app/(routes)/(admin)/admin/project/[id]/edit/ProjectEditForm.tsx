@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import Input from '@/components/materials/form/Input';
+import FileUploader from '@/components/materials/uploader/FileUploader';
 import Button from '@/components/materials/form/Button';
 import ConfirmDialog from '@/components/materials/modal/ConfirmDialog';
 
@@ -131,16 +132,23 @@ export default function ProjectEditForm({ project }: ProjectEditFormProps) {
           error={errors.name}
         />
 
-        <Input
-          label="Image URL"
-          name="image"
-          value={formData.image}
-          onChange={handleChange}
-          placeholder="https://example.com/image.png"
-          type="url"
-          required
-          error={errors.image}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:items-end">
+          <div className="md:col-span-2">
+            <Input
+              label="Image URL"
+              name="image"
+              value={formData.image}
+              onChange={handleChange}
+              placeholder="https://example.com/image.png"
+              required
+              error={errors.image}
+            />
+          </div>
+          <FileUploader
+            folder="projects"
+            onUploadSuccess={(url) => setFormData((prev) => ({ ...prev, image: url }))}
+          />
+        </div>
 
         <Input
           label="GitHub URL"

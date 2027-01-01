@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAppMocks, mockFetch } from './app-test-mocks';
 import EducationList from '@/app/(routes)/(admin)/admin/education/page';
 import CreateEducationForm from '@/app/(routes)/(admin)/admin/education/new/page';
@@ -22,6 +22,7 @@ import EditTechnologyPage from '@/app/(routes)/(admin)/admin/technology/[id]/edi
 import TechnologyForm from '@/app/(routes)/(admin)/admin/technology/TechnologyForm';
 import DeleteTechnologyClient from '@/app/(routes)/(admin)/admin/technology/DeleteTechnologyClient';
 import SeoForm from '@/app/(routes)/(admin)/admin/seo/SeoForm';
+import FileUploader from '@/components/materials/uploader/FileUploader';
 
 vi.mock('@/lib/prisma', async () => {
   const { getAppMocks } = await import('./app-test-mocks');
@@ -243,7 +244,9 @@ describe('technology administration', () => {
     render(<TechnologyForm technology={technology} />);
 
     const inputs = () =>
-      Array.from(document.querySelectorAll('input')).map((input) => input.value);
+      Array.from(document.querySelectorAll<HTMLInputElement>('input:not([type="file"])')).map(
+        (input) => input.value
+      );
 
     expect(inputs().slice(-4)).toEqual(['React', '/images/react.svg', 'Next js', '/images/next.svg']);
 
@@ -304,6 +307,72 @@ describe('seo administration', () => {
       descriptionFa: 'توسعه‌دهنده فرانت‌اند',
       keywords: ['React', 'Next.js'],
     });
+  });
+});
+
+describe('image uploader', () => {
+  beforeEach(() => {
+    Object.defineProperty(URL, 'createObjectURL', {
+      value: vi.fn(() => 'blob:preview'),
+      writable: true,
+      configurable: true,
+    });
+    Object.defineProperty(URL, 'revokeObjectURL', {
+      value: vi.fn(),
+      writable: true,
+      configurable: true,
+    });
+  });
+
+  it('renders the upload button', () => {
+    render(<FileUploader folder="projects" onUploadSuccess={vi.fn()} />);
+    expect(screen.getByRole('button', { name: /Upload Image/ })).toBeInTheDocument();
+  });
+
+  it('rejects a non-image file without uploading', async () => {
+    const onUploadSuccess = vi.fn();
+    render(<FileUploader folder="projects" onUploadSuccess={onUploadSuccess} />);
+
+    const file = new File(['hello'], 'notes.txt', { type: 'text/plain' });
+    fireEvent.change(screen.getByRole('button', { name: /Upload Image/ }).previousElementSibling!, {
+      target: { files: [file] },
+    });
+
+    expect(await screen.findByText('Only image files are allowed')).toBeInTheDocument();
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(onUploadSuccess).not.toHaveBeenCalled();
+  });
+
+  it('rejects an image larger than 5MB without uploading', async () => {
+    const file = new File([new ArrayBuffer(6 * 1024 * 1024)], 'big.png', { type: 'image/png' });
+    render(<FileUploader folder="projects" onUploadSuccess={vi.fn()} />);
+
+    fireEvent.change(screen.getByRole('button', { name: /Upload Image/ }).previousElementSibling!, {
+      target: { files: [file] },
+    });
+
+    expect(await screen.findByText('Image must be smaller than 5MB')).toBeInTheDocument();
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('uploads a valid image and passes the blob url back', async () => {
+    const onUploadSuccess = vi.fn();
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({ url: 'https://blob.example.com/projects/cover.png' }),
+    });
+    render(<FileUploader folder="projects" onUploadSuccess={onUploadSuccess} />);
+
+    const file = new File(['png-bytes'], 'cover.png', { type: 'image/png' });
+    fireEvent.change(screen.getByRole('button', { name: /Upload Image/ }).previousElementSibling!, {
+      target: { files: [file] },
+    });
+
+    await vi.waitFor(() => expect(onUploadSuccess).toHaveBeenCalledWith('https://blob.example.com/projects/cover.png'));
+    const [url, init] = mockFetch.mock.calls[0];
+    expect(url).toBe('/api/upload?folder=projects');
+    expect(init.method).toBe('POST');
+    expect(init.headers['Content-Type']).toBe('image/png');
   });
 });
 

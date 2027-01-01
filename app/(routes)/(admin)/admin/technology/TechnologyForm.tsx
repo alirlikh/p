@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import Input from '@/components/materials/form/Input';
 import Button from '@/components/materials/form/Button';
+import FileUploader from '@/components/materials/uploader/FileUploader';
 import ConfirmDialog from '@/components/materials/modal/ConfirmDialog';
 
 interface TechnologyItem {
@@ -175,7 +176,7 @@ export default function TechnologyForm({ technology }: TechnologyFormProps) {
           </div>
 
           {items.map((item, index) => (
-            <div key={index} className="flex flex-col md:flex-row gap-3 md:items-end">
+            <div key={index} className="flex flex-col md:flex-row gap-3 md:items-end flex-wrap">
               <Input
                 label={index === 0 ? 'Name' : undefined}
                 value={item.name}
@@ -187,6 +188,10 @@ export default function TechnologyForm({ technology }: TechnologyFormProps) {
                 value={item.url}
                 onChange={(e) => updateItem(index, 'url', e.target.value)}
                 placeholder="/images/react.svg"
+              />
+              <FileUploader
+                folder="technology"
+                onUploadSuccess={(url) => updateItem(index, 'url', url)}
               />
               <div className="flex gap-1 shrink-0">
                 <Button

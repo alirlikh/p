@@ -16,11 +16,13 @@ import * as technology from '@/app/api/technology/route';
 import * as technologyById from '@/app/api/technology/[id]/route';
 import { GET as technologyGet } from '@/app/api/technology/route';
 import * as seo from '@/app/api/seo/route';
+import * as upload from '@/app/api/upload/route';
 
 const mocks = vi.hoisted(() => ({
   requireAdmin: vi.fn(),
   handlers: { GET: vi.fn(), POST: vi.fn() },
   loggerError: vi.fn(),
+  blobPut: vi.fn(),
   prisma: {
     post: {
       findMany: vi.fn(),
@@ -82,6 +84,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/lib/prisma', () => ({ default: mocks.prisma }));
+vi.mock('@vercel/blob', () => ({ put: mocks.blobPut }));
 vi.mock('@/lib/requireAdmin', () => ({
   requireAdmin: mocks.requireAdmin,
   adminRequiredResponse: () =>
@@ -102,6 +105,13 @@ const adminRequest = (payload: unknown = {}) =>
 
 const idParams = { params: Promise.resolve({ id: 'record-1' }) };
 const postParams = { params: Promise.resolve({ slug: 'hello-world' }) };
+
+const uploadRequest = (filename: string, contentType: string, sizeBytes = 1024) =>
+  new Request(`http://localhost/api/upload?filename=${filename}&folder=projects`, {
+    method: 'POST',
+    headers: { 'Content-Type': contentType, 'Content-Length': String(sizeBytes) },
+    body: 'file-bytes',
+  });
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -193,6 +203,7 @@ describe('admin-only API mutations', () => {
     ['technology PATCH', () => technologyById.PATCH(adminRequest(), idParams)],
     ['technology DELETE', () => technologyById.DELETE(adminRequest(), idParams)],
     ['seo PUT', () => seo.PUT(adminRequest())],
+    ['upload POST', () => upload.POST(uploadRequest('cover.png', 'image/png'))],
   ];
 
   it.each(protectedHandlers)('rejects unauthenticated %s', async (_name, invoke) => {
@@ -324,6 +335,67 @@ describe('admin-only API mutations', () => {
 
     expect(response.status).toBe(400);
     expect(mocks.prisma.siteSeo.upsert).not.toHaveBeenCalled();
+  });
+
+  it('rejects a non-image upload with 415', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+
+    const response = await upload.POST(uploadRequest('notes.txt', 'text/plain'));
+
+    expect(response.status).toBe(415);
+    expect(mocks.blobPut).not.toHaveBeenCalled();
+  });
+
+  it('rejects a non-image extension even with an image content type', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+
+    const response = await upload.POST(uploadRequest('malicious.exe.png.bmp', 'image/png'));
+
+    expect(response.status).toBe(415);
+    expect(mocks.blobPut).not.toHaveBeenCalled();
+  });
+
+  it('rejects an image larger than 5MB with 413', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+
+    const response = await upload.POST(
+      uploadRequest('cover.png', 'image/png', 6 * 1024 * 1024)
+    );
+
+    expect(response.status).toBe(413);
+    expect(mocks.blobPut).not.toHaveBeenCalled();
+  });
+
+  it('stores an uploaded image under a unique folder path', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+    mocks.blobPut.mockResolvedValue({ url: 'https://blob.example.com/projects/x.png' });
+
+    const response = await upload.POST(uploadRequest('cover.png', 'image/png'));
+
+    expect(response.status).toBe(200);
+    const [pathname, body, options] = mocks.blobPut.mock.calls[0];
+    expect(pathname).toMatch(/^projects\/\d+-[a-z0-9]{8}\.png$/);
+    expect(options).toMatchObject({ access: 'public', contentType: 'image/png' });
+    expect(body).toBeDefined();
+    await expect(response.json()).resolves.toMatchObject({
+      url: 'https://blob.example.com/projects/x.png',
+    });
+  });
+
+  it('falls back to the uploads folder when none is given', async () => {
+    mocks.requireAdmin.mockResolvedValue({ user: { id: 'admin-1', isAdmin: true } });
+    mocks.blobPut.mockResolvedValue({ url: 'https://blob.example.com/uploads/x.png' });
+
+    const response = await upload.POST(
+      new Request('http://localhost/api/upload?filename=cover.png', {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/png', 'Content-Length': '1024' },
+        body: 'file-bytes',
+      })
+    );
+
+    expect(response.status).toBe(200);
+    expect(mocks.blobPut.mock.calls[0][0]).toMatch(/^uploads\//);
   });
 
   it('returns paginated blog response shape', async () => {

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import Input from '@/components/materials/form/Input';
+import FileUploader from '@/components/materials/uploader/FileUploader';
 import Textarea from '@/components/materials/form/Textarea';
 import Button from '@/components/materials/form/Button';
 import ConfirmDialog from '@/components/materials/modal/ConfirmDialog';
@@ -218,15 +219,22 @@ export default function EditPostForm({ post }: EditPostFormProps) {
           error={errors.content}
         />
 
-        <Input
-          label="Cover Image URL"
-          name="coverImage"
-          value={formData.coverImage}
-          onChange={handleChange}
-          placeholder="https://example.com/image.jpg"
-          type="url"
-          error={errors.coverImage}
-        />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:items-end">
+          <div className="md:col-span-2">
+            <Input
+              label="Cover Image URL"
+              name="coverImage"
+              value={formData.coverImage}
+              onChange={handleChange}
+              placeholder="https://example.com/image.jpg"
+              error={errors.coverImage}
+            />
+          </div>
+          <FileUploader
+            folder="posts"
+            onUploadSuccess={(url) => setFormData((prev) => ({ ...prev, coverImage: url }))}
+          />
+        </div>
 
         {categories.length > 0 && (
           <div>
